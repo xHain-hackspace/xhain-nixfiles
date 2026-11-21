@@ -33,4 +33,5 @@ creation_rules:
           - *admin_lenny
           - *admin_gueldi
           - *admin_fluepke
+          - *machine_router
           - *machine_pc

@@ -49,6 +49,7 @@
 
   # sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
   sops.defaultSopsFile = ../../secrets/router.yaml;
+  sops.secrets."bind-acme-prusa-connect.lan.xhain.space".sopsFile = ../../secrets/prusa-connect.yaml;
 
   #networking.nameservers = [
   #  "2606:4700:4700::1111" "2001:4860:4860::8888" "2606:4700:4700::1001" "2001:4860:4860::8844"

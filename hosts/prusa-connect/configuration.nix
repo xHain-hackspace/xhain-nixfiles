@@ -1,4 +1,4 @@
-{ pkgs, name, ... }:
+{ pkgs, name, lib, ... }:
 
 let
   host = "prusa-connect.lan.xhain.space";
@@ -11,6 +11,12 @@ let
         - 127.0.0.1
       upgrade:
         enabled: false
+      connectors:
+        xbuddy:
+          type: xbuddy
+          config:
+            listener:
+              addr: ":8081"
     resources:
       storage:
         local:
@@ -40,7 +46,7 @@ in
   ];
 
   networking.hostName = name;
-  networking.firewall.allowedTCPPorts = [ 80 443 ];
+  networking.firewall.allowedTCPPorts = [ 80 443 8081 ];
 
   users.groups.prusa-connect = { };
   users.users.prusa-connect = {
@@ -48,6 +54,21 @@ in
     group = "prusa-connect";
     home = "/var/lib/prusa-connect";
   };
+
+  nix.gc.automatic = lib.mkDefault true;
+  nix.settings.trusted-users = [
+    "root"
+    "@wheel"
+  ];
+
+  environment.systemPackages = with pkgs; [
+    htop
+    vim
+    tmux
+    wget
+    rsync
+    tcpdump
+  ];
 
   systemd.services.prusa-connect = {
     description = "Prusa Connect";

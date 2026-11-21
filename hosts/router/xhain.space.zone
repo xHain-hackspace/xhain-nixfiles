@@ -1,5 +1,5 @@
 $TTL 3600
-@                     IN      SOA        ns1.xhain.space. hostmaster.x-hain.de. 2026112001 7200 900 1209600 86400
+@                     IN      SOA        ns1.xhain.space. hostmaster.x-hain.de. 2026112801 7200 900 1209600 86400
                       IN      NS         ns1.xhain.space.
                       IN      A          45.158.40.192
                       IN      AAAA       2a0f:5387:ffff:1342::1
@@ -58,3 +58,7 @@ ap-tuer               IN      CNAME      ap-g16-door
 ap-maschinenraum      IN      CNAME      ap-g16-backdoor
 ap-keller             IN      CNAME      ap-g16-basement
 ap-baumhaus           IN      CNAME      ap-g16-treehouse
+
+; workaround for stupid prusa buddy firmware that only allows <=20 bytes hostnames
+; see https://github.com/prusa3d/prusa-connect/issues/26#issuecomment-6976420904
+pc                    IN      CNAME      prusa-connect.lan
