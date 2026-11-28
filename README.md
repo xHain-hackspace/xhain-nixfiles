@@ -67,6 +67,15 @@ Run `nix fmt` to format the codebase.
 
 It's configured in `flake.nix`. A flake check is also avaiable to catch missed formatting in CI. 
 
+### Pre-commit
+
+The pre-commit hook scans staged changes for secrets with Gitleaks. In the Nix
+development shell, install it once per clone with:
+
+```bash
+pre-commit install
+```
+
 ### ToDo
 
 * give routing tables names that can be read by humans

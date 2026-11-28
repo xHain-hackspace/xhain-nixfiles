@@ -46,6 +46,8 @@
         packages = pkgs: [
           pkgs.alejandra
           pkgs.git
+          pkgs.gitleaks
+          pkgs.pre-commit
           pkgs.colmena
           pkgs.sops
           pkgs.opentofu
