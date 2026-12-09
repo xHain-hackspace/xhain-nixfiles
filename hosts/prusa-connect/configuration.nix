@@ -68,6 +68,8 @@ in
     wget
     rsync
     tcpdump
+    mediamtx
+    ffmpeg-full
   ];
 
   systemd.services.prusa-connect = {
